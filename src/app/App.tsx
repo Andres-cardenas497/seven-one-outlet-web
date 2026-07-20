@@ -351,7 +351,7 @@ function Header({
                 className="w-full border border-border px-4 py-3 text-sm outline-none focus:border-foreground transition-colors"
               />
             </div>
-            {["Promociones", "Outlet", "Nuevos ingresos", "Marcas", "Mi cuenta", "Favoritos"].map(item => (
+            {["OUTLET", "SOBRE NOSOTROS",].map(item => (
               <button
                 key={item}
                 onClick={() => { setMobileOpen(false); onHome(); }}
