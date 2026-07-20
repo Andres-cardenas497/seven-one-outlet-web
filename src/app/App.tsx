@@ -351,15 +351,26 @@ function Header({
                 className="w-full border border-border px-4 py-3 text-sm outline-none focus:border-foreground transition-colors"
               />
             </div>
-            {["OUTLET", "SOBRE NOSOTROS",].map(item => (
-              <button
-                key={item}
-                onClick={() => { setMobileOpen(false); onHome(); }}
-                className="w-full text-left py-4 border-b border-border text-sm font-medium tracking-wider uppercase text-foreground/70 hover:text-foreground transition-colors"
-              >
-                {item}
-              </button>
-            ))}
+            {[
+  {
+    label: "OUTLET",
+    action: onHome,
+  },
+  {
+    label: "SOBRE NOSOTROS",
+    action: onAbout,
+  },
+    ].map((item) => (
+      <button
+        key={item.label}
+        onClick={() => {
+          setMobileOpen(false);
+          item.action();
+        }}
+      >
+        {item.label}
+      </button>
+    ))}
           </div>
         </div>
       )}
