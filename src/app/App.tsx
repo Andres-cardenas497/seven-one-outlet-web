@@ -352,25 +352,26 @@ function Header({
               />
             </div>
             {[
-  {
-    label: "OUTLET",
-    action: onHome,
-  },
-  {
-    label: "SOBRE NOSOTROS",
-    action: onAbout,
-  },
-    ].map((item) => (
-      <button
-        key={item.label}
-        onClick={() => {
-          setMobileOpen(false);
-          item.action();
-        }}
-      >
-        {item.label}
-      </button>
-    ))}
+              {
+                label: "OUTLET",
+                action: onHome,
+              },
+              {
+                label: "SOBRE NOSOTROS",
+                action: onAbout,
+              },
+            ].map((item) => (
+               <button
+                   key={item.label}
+                   onClick={() => {
+                      setMobileOpen(false);
+                      item.action();
+                  }}
+                  className="w-full text-left px-4 py-4 border-b border-border text-sm font-medium tracking-wider uppercase text-foreground/70 hover:text-foreground"
+                  >
+                    {item.label}
+                  </button>
+                ))}
           </div>
         </div>
       )}
